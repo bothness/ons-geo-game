@@ -1,4 +1,8 @@
 /node_modules/
-/public/build/
 
 .DS_Store
+*.bak
+.svelte-kit/
+/build/
+/static/data/json/
+/static/data/places.csv

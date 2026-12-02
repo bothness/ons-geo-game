@@ -1,0 +1,152 @@
+/* App-wide styles: the "survey sheet" look. The ONS Design System CSS and fonts (OpenSans,
+   RobotoMono) come from svelte-components (see +layout.svelte). */
+
+:root {
+	--paper: #fbf8f0;
+	--ink: #222222;
+	--ink-muted: #6b6458; /* 5.6:1 on paper */
+	--rule: 1.5px solid var(--ink);
+	--mono: "RobotoMono", "Roboto Mono", ui-monospace, monospace;
+	--highlight: #fbc900;
+	--game-correct: #0f8243;
+	--game-correct-dark: #0b6534;
+	--game-correct-tint: #e7f3ec;
+	--game-wrong: #d0021b;
+	--game-wrong-dark: #a00218;
+	--game-wrong-tint: #fbe6e8;
+	--focus: var(--ons-color-focus, #fbc900);
+}
+
+html,
+body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+	background: #2f3d27;
+}
+
+body {
+	color: var(--ink);
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* Small caps-style monospace labels, as on a map sheet */
+.mono-label {
+	font-family: var(--mono);
+	font-size: 0.6875rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--ink-muted);
+}
+
+/* Legend-style buttons: a lettered key box and a label */
+.sheet-btn {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	min-height: 48px;
+	margin: 0;
+	padding: 6px 14px;
+	border: var(--rule);
+	border-radius: 0;
+	background: #fff;
+	color: var(--ink);
+	font: inherit;
+	font-weight: 700;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		transform 0.1s ease,
+		box-shadow 0.1s ease;
+}
+.sheet-btn:hover:not(:disabled) {
+	background: #fff6cc;
+	box-shadow: 3px 3px 0 var(--ink);
+	transform: translate(-2px, -2px);
+}
+.sheet-btn:active:not(:disabled) {
+	box-shadow: none;
+	transform: none;
+}
+.sheet-btn:focus-visible {
+	outline: 4px solid var(--focus);
+	outline-offset: 2px;
+}
+.sheet-btn:disabled {
+	cursor: default;
+}
+.sheet-btn .key {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 28px;
+	height: 28px;
+	border: var(--rule);
+	font-family: var(--mono);
+	font-size: 0.8125rem;
+	font-weight: 700;
+}
+
+/* Solid ink button for the main action */
+.sheet-btn--primary {
+	justify-content: center;
+	background: var(--ink);
+	color: var(--paper);
+	text-align: center;
+}
+.sheet-btn--primary:hover:not(:disabled) {
+	background: var(--ink);
+	box-shadow: 3px 3px 0 var(--highlight);
+}
+
+.sheet-link {
+	padding: 2px;
+	border: 0;
+	background: none;
+	color: var(--ink);
+	font: inherit;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.sheet-link:hover {
+	text-decoration-thickness: 2px;
+}
+.sheet-link:focus-visible {
+	outline: 3px solid var(--focus);
+	background: var(--focus);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+/* Two-column bottom rule with score, streak and best, like a map sheet's margin info */
+.sheet-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	border-top: var(--rule);
+	font-family: var(--mono);
+}
+.sheet-stats > div {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 18px 10px;
+}
+.sheet-stats > div + div {
+	border-left: var(--rule);
+}
+.sheet-stats strong {
+	font-size: 1.25rem;
+	line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}
