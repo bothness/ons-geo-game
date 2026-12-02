@@ -31,7 +31,7 @@ There are no tests. After `npm run verify`, play the game in `npm run dev` (desk
   - Areas whose boundaries fail to load are skipped.
   - A `#session` counter makes results from a quit or restarted game get ignored.
 - **Scores** (`src/lib/history.svelte.js`): saved in `localStorage` under `history` as `{ [mode]: { turns, score, streak, maxstreak } }`. This shape matches the original Svelte 4 app, so don't change it. Missing modes are backfilled. Scores load in `onMount`, because the page is prerendered.
-- **Map** (`src/lib/components/GameMap.svelte`): plain `maplibre-gl` (not svelte-maps), non-interactive, using the Esri imagery style in `static/data/mapstyle.json`. `maxZoom` is 13.9, because the imagery layer stops at zoom 14.
+- **Map** (`src/lib/components/GameMap.svelte`): plain `maplibre-gl` (not svelte-maps), non-interactive, using the Esri imagery style in `src/lib/mapstyle.json`, which is imported, so it's bundled into the JS. Esri has no @2x tiles, so on screens with `devicePixelRatio > 1`, `mapStyle()` sets the raster `tileSize` to 128, which loads more detailed tiles. `maxZoom` is 13.9, because the imagery layer stops at map zoom 14.
   - A new question jumps to its area without animating, because flying there would hint at where it is.
   - When the answer is revealed, the map zooms out to 3× the area's bounds and adds a label marker.
   - The page passes `padding` so the area stays clear of the game card. The card is on the left on desktop, and a bottom sheet below 640px.

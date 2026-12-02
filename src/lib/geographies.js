@@ -43,8 +43,8 @@ export const modes = [
 		difficulty: 3,
 		noun: "ward",
 		list: "wd25",
-		showParent: true,
-		coverage: "England and Wales"
+		showParent: true
+		// coverage: "England and Wales"
 	},
 	{
 		key: "cit",
@@ -53,8 +53,8 @@ export const modes = [
 		difficulty: 4,
 		noun: "built-up area",
 		list: "bua24",
-		showParent: true,
-		coverage: "England and Wales"
+		showParent: true
+		// coverage: "England and Wales"
 	}
 ];
 

@@ -1,8 +1,8 @@
 <script>
 	import { onMount } from "svelte";
-	import { asset } from "$app/paths";
 	import maplibregl from "maplibre-gl";
 	import { ukBounds } from "$lib/geographies.js";
+	import baseStyle from "$lib/mapstyle.json";
 
 	/**
 	 * @type {{
@@ -49,10 +49,24 @@
 		return [cx - dx, cy - dy, cx + dx, cy + dy];
 	}
 
+	/**
+	 * The map style (bundled, so it needs no extra request). Esri's imagery has no high-resolution
+	 * (@2x) tiles, so on high-density screens the tiles are drawn at half size (128px), which loads
+	 * tiles one zoom level more detailed. Standard screens keep 256px tiles, which load a quarter as
+	 * many tiles.
+	 * @returns {maplibregl.StyleSpecification}
+	 */
+	function mapStyle() {
+		const style = structuredClone(/** @type {maplibregl.StyleSpecification} */ (baseStyle));
+		const source = /** @type {maplibregl.RasterSourceSpecification} */ (style.sources.esri);
+		if (window.devicePixelRatio > 1) source.tileSize = 128;
+		return style;
+	}
+
 	onMount(() => {
 		const m = new maplibregl.Map({
 			container,
-			style: asset("/data/mapstyle.json"),
+			style: mapStyle(),
 			bounds: toLngLat(ukBounds),
 			fitBoundsOptions: { padding: 20 },
 			interactive: false,
