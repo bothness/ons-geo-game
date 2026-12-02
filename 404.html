@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<script>
+			// Force browser to add a trailing slash before the app hydrates
+			(function () {
+				var path = location.pathname;
+				if (!/\/$/.test(path) && !/\.[^/]+$/.test(path)) {
+					location.replace(path + "/" + location.search + location.hash);
+				}
+			})();
+		</script>
+		<link href="/ons-geo-game/_app/immutable/entry/start.CpK7aAnY.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/CY0H_iXv.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/BZAHLU3q.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/entry/app.BHvEN1Rc.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/Gfxwvz61.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/CE1PVus0.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/IK5uZtMl.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/4dz8l9by.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/nodes/0.4apQfKsh.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/BIfrUvNc.js" rel="modulepreload">
+		<link href="/ons-geo-game/_app/immutable/chunks/Bgul5Yp9.js" rel="modulepreload">
+		
+		<link href="/ons-geo-game/_app/immutable/assets/0.DKVxXZpm.css" rel="stylesheet">
+	</head>
+	<body>
+		<div id="svelte">
+			<script>
+				{
+					__sveltekit_19x7qtx = {
+						base: "/ons-geo-game",
+						assets: "/ons-geo-game"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("/ons-geo-game/_app/immutable/entry/start.CpK7aAnY.js"),
+						import("/ons-geo-game/_app/immutable/entry/app.BHvEN1Rc.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element);
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
